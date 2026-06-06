@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🌸 Mood Garden</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">🌸 Mood Garden</div>
+      <p class="tagline">Plant a flower for every feeling you feel</p>
+    </div>
+    <div class="petal-strip">
+      <span>🌸</span><span>🌷</span><span>🌺</span><span>💮</span><span>🌹</span><span>🌸</span><span>🌷</span><span>🌺</span><span>💮</span><span>🌹</span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- FORM PANEL -->
+    <section class="form-panel card">
+      <h2 class="section-title">How are you feeling?</h2>
+
+      <div class="form-group">
+        <label for="name-input">Your Name</label>
+        <input type="text" id="name-input" placeholder="e.g. Aria" maxlength="20" autocomplete="off"/>
+      </div>
+
+      <div class="form-group">
+        <label for="mood-select">Your Mood</label>
+        <select id="mood-select">
+          <option value="">— choose a mood —</option>
+          <option value="joyful">😄 Joyful</option>
+          <option value="peaceful">🕊️ Peaceful</option>
+          <option value="grateful">🙏 Grateful</option>
+          <option value="excited">✨ Excited</option>
+          <option value="romantic">💖 Romantic</option>
+          <option value="melancholic">🌧️ Melancholic</option>
+          <option value="hopeful">🌅 Hopeful</option>
+          <option value="cozy">☕ Cozy</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="note-input">A little note <span class="optional">(optional)</span></label>
+        <textarea id="note-input" placeholder="What's on your mind today?" maxlength="120" rows="3"></textarea>
+        <span class="char-count"><span id="char-num">0</span>/120</span>
+      </div>
+
+      <button class="plant-btn" id="plant-btn">
+        <span class="btn-icon">🌱</span> Plant My Flower
+      </button>
+
+      <div class="form-feedback" id="form-feedback"></div>
+    </section>
+
+    <!-- STATS PANEL -->
+    <section class="stats-panel card">
+      <h2 class="section-title">Garden Stats</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-number" id="total-count">0</span>
+          <span class="stat-label">Flowers Planted</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" id="mood-count">0</span>
+          <span class="stat-label">Moods Explored</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" id="top-mood">—</span>
+          <span class="stat-label">Most Felt Mood</span>
+        </div>
+      </div>
+
+      <div class="mood-bar-chart" id="mood-chart">
+        <!-- Bars injected by JS -->
+      </div>
+    </section>
+
+    <!-- GARDEN DISPLAY -->
+    <section class="garden-section">
+      <div class="garden-header">
+        <h2 class="section-title">🌿 The Garden</h2>
+        <div class="garden-controls">
+          <button class="ctrl-btn active" data-filter="all">All</button>
+          <button class="ctrl-btn" data-filter="joyful">😄</button>
+          <button class="ctrl-btn" data-filter="peaceful">🕊️</button>
+          <button class="ctrl-btn" data-filter="grateful">🙏</button>
+          <button class="ctrl-btn" data-filter="excited">✨</button>
+          <button class="ctrl-btn" data-filter="romantic">💖</button>
+          <button class="ctrl-btn" data-filter="melancholic">🌧️</button>
+          <button class="ctrl-btn" data-filter="hopeful">🌅</button>
+          <button class="ctrl-btn" data-filter="cozy">☕</button>
+        </div>
+      </div>
+
+      <div class="garden-grid" id="garden-grid">
+        <div class="empty-garden" id="empty-msg">
+          <p>Your garden is empty.<br/>Plant your first flower above 🌱</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BLOOM MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-card" id="modal-card">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-bloom" id="modal-bloom"></div>
+      <h3 id="modal-name"></h3>
+      <p class="modal-mood" id="modal-mood"></p>
+      <p class="modal-note" id="modal-note"></p>
+      <p class="modal-time" id="modal-time"></p>
+    </div>
+  </div>
+
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <footer class="footer">
+    Made with 🌸 & pookie pink energy
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

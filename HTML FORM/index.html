@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task 4 – Contact Form</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="page-header">
+    <div class="header-logo">◈ AZURE</div>
+    <p class="header-sub">We'd love to hear from you</p>
+  </header>
+
+  <!-- FORM WRAPPER -->
+  <main class="form-container">
+    <div class="form-card">
+
+      <!-- LEFT PANEL -->
+      <div class="form-panel-left">
+        <h1 class="form-title">Get In<br/><em>Touch</em></h1>
+        <p class="form-desc">
+          Fill out the form and our team will get back to you within 24 hours. 
+          We promise we don't bite — just sparkle ✨
+        </p>
+        <div class="contact-detail"><span>📍</span> Chennai, Tamil Nadu, India</div>
+        <div class="contact-detail"><span>📞</span> +91 99887 76655</div>
+        <div class="contact-detail"><span>📧</span> hello@azurestudio.com</div>
+        <div class="contact-detail"><span>🕐</span> Mon–Fri, 9AM – 6PM IST</div>
+        <div class="panel-deco">✦</div>
+      </div>
+
+      <!-- RIGHT PANEL — FORM -->
+      <div class="form-panel-right">
+        <form id="contactForm" novalidate>
+
+          <!-- Name -->
+          <div class="form-group">
+            <label for="fullname">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullname" name="fullname" placeholder="e.g. Priya Sharma" required/>
+            <span class="error-msg" id="err-name">Please enter your full name.</span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required/>
+            <span class="error-msg" id="err-email">Please enter a valid email.</span>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+
+          <!-- Subject / Dropdown -->
+          <div class="form-group">
+            <label for="subject">Subject <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select id="subject" name="subject" required>
+                <option value="">Select a subject…</option>
+                <option value="inquiry">General Inquiry</option>
+                <option value="certifications">Certifications</option>
+                <option value="partnership">Partnership</option>
+                <option value="internship">Internship</option>
+                <option value="course">Course Learning</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <span class="error-msg" id="err-subject">Please select a subject.</span>
+          </div>
+
+          <!-- Gender / Radio -->
+          <div class="form-group">
+            <label>How did you find us? <span class="req">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="source" value="google"/> Google
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="source" value="instagram"/> Instagram
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="source" value="friend"/> Friend
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="source" value="other"/> Other
+              </label>
+            </div>
+            <span class="error-msg" id="err-source">Please select an option.</span>
+          </div>
+
+          <!-- Interests / Checkboxes -->
+          <div class="form-group">
+            <label>I'm interested in:</label>
+            <div class="checkbox-group">
+              <label class="check-label"><input type="checkbox" name="interest" value="design"/> UI/UX Design</label>
+              <label class="check-label"><input type="checkbox" name="interest" value="dev"/> Development</label>
+              <label class="check-label"><input type="checkbox" name="interest" value="brand"/> Branding</label>
+              <label class="check-label"><input type="checkbox" name="interest" value="ai"/> Artificial Intelligence</label>
+              <label class="check-label"><input type="checkbox" name="interest" value="sap"/> SAP </label>
+              <label class="check-label"><input type="checkbox" name="interest" value="web"/> Web Development </label>
+              <label class="check-label"><input type="checkbox" name="interest" value="fullstack"/> Full Stack Development </label>
+              <label class="check-label"><input type="checkbox" name="interest" value="Cloud"/> Cloud Computing </label>
+              <label class="check-label"><input type="checkbox" name="interest" value="ml"/> Machine Learning</label>
+              <label class="check-label"><input type="checkbox" name="interest" value="dl"/> Deep Learning</label>
+              <label class="check-label"><input type="checkbox" name="interest" value="data"/> Data Automation </label>
+
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <label for="message">Message <span class="req">*</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us what's on your mind…" required></textarea>
+            <span class="char-count" id="charCount">0 / 500</span>
+            <span class="error-msg" id="err-message">Please enter a message (min 20 chars).</span>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="form-group inline-check">
+            <label class="check-label">
+              <input type="checkbox" name="newsletter" id="newsletter"/>
+              Subscribe to our newsletter for updates & offers
+            </label>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="submit-btn">Send Message ◈</button>
+        </form>
+
+        <!-- SUCCESS STATE -->
+        <div class="success-msg" id="successMsg">
+          <div class="success-icon">✦</div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+          <button onclick="resetForm()" class="reset-btn">Send Another</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

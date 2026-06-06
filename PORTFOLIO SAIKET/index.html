@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sri Lakshmi V J | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Ocean Canvas Background -->
+  <canvas id="oceanCanvas"></canvas>
+
+  <!-- Bubbles -->
+  <div class="bubbles" id="bubbles"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-logo">SL<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#home" class="mob-link">Home</a></li>
+      <li><a href="#about" class="mob-link">About</a></li>
+      <li><a href="#skills" class="mob-link">Skills</a></li>
+      <li><a href="#projects" class="mob-link">Projects</a></li>
+      <li><a href="#certifications" class="mob-link">Certifications</a></li>
+      <li><a href="#services" class="mob-link">Services</a></li>
+      <li><a href="#contact" class="mob-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Sri Lakshmi <span>V J</span></h1>
+      <p class="hero-role" id="typedText"></p>
+      <p class="hero-tagline">Aspiring Software Developer &amp; CSE Student</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">9.13</span><span class="stat-label">CGPA</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">91%</span><span class="stat-label">Higher Secondary</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">9+</span><span class="stat-label">Certifications</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll Down</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Who I Am</span>
+        <h2 class="section-title">About <span>Me</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card glass-card" data-aos>
+          <div class="about-icon"><i class="fas fa-user-graduate"></i></div>
+          <h3>Education</h3>
+          <div class="edu-item">
+            <p class="edu-degree">B.E Computer Science &amp; Engineering</p>
+            <p class="edu-school">RMK College of Engineering and Technology</p>
+            <p class="edu-info">1st Year &nbsp;|&nbsp; CGPA: <strong>9.13</strong> (Sem 1)</p>
+          </div>
+          <div class="edu-divider"></div>
+          <div class="edu-item">
+            <p class="edu-degree">Higher Secondary School (12th)</p>
+            <p class="edu-school">St. Mary's Matriculation Girls Higher Secondary School</p>
+            <p class="edu-info">Completed 2025 &nbsp;|&nbsp; <strong>91%</strong></p>
+          </div>
+        </div>
+
+        <div class="about-card glass-card" data-aos>
+          <div class="about-icon"><i class="fas fa-info-circle"></i></div>
+          <h3>Personal Info</h3>
+          <ul class="info-list">
+            <li><i class="fas fa-calendar-alt"></i> <span>Date of Birth:</span> 24 September 2008</li>
+            <li><i class="fas fa-map-marker-alt"></i> <span>Location:</span> Chennai, Tamil Nadu</li>
+            <li><i class="fas fa-phone"></i> <span>Phone:</span> +91 7904190454</li>
+            <li><i class="fas fa-envelope"></i> <span>Email:</span> srilakshmivj@gmail.com</li>
+            <li><i class="fas fa-code"></i> <span>Focus:</span> Full-Stack &amp; Software Dev</li>
+          </ul>
+        </div>
+
+        <div class="about-card glass-card wide" data-aos>
+          <div class="about-icon"><i class="fas fa-quote-left"></i></div>
+          <h3>My Story</h3>
+          <p>I am <strong>Sri Lakshmi V J</strong>, a passionate first-year Computer Science student at RMK College of Engineering and Technology, Chennai. Having secured <strong>91%</strong> in my higher secondary from St. Mary's Matriculation Girls Higher Secondary School (2025), I now pursue excellence in software development with a <strong>9.13 CGPA</strong>.</p>
+          <p>I thrive at the intersection of elegant code and user-centric design. My journey spans from crafting Java-based systems to building responsive web applications. I am committed to continuously expanding my skill set and making a meaningful impact through technology.</p>
+          <a href="#contact" class="btn btn-primary mt-btn">Let's Connect</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section skills-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What I Know</span>
+        <h2 class="section-title">My <span>Skills</span></h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card glass-card" data-aos>
+          <div class="skill-icon"><i class="fab fa-java"></i></div>
+          <p class="skill-name">Java</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-card glass-card" data-aos>
+          <div class="skill-icon"><i class="fas fa-code"></i></div>
+          <p class="skill-name">C / C++</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-card glass-card" data-aos>
+          <div class="skill-icon"><i class="fab fa-python"></i></div>
+          <p class="skill-name">Python</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="78"></div></div>
+        </div>
+        <div class="skill-card glass-card" data-aos>
+          <div class="skill-icon"><i class="fab fa-js-square"></i></div>
+          <p class="skill-name">JavaScript</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+        </div>
+        <div class="skill-card glass-card" data-aos>
+          <div class="skill-icon"><i class="fab fa-html5"></i></div>
+          <p class="skill-name">HTML5</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+        </div>
+        <div class="skill-card glass-card" data-aos>
+          <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+          <p class="skill-name">CSS3</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-card glass-card" data-aos>
+          <div class="skill-icon"><i class="fas fa-sitemap"></i></div>
+          <p class="skill-name">Data Structures</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+        <div class="skill-card glass-card" data-aos>
+          <div class="skill-icon"><i class="fab fa-microsoft"></i></div>
+          <p class="skill-name">Microsoft Apps</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section projects-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">My Work</span>
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card glass-card" data-aos>
+          <div class="project-number">01</div>
+          <div class="project-icon"><i class="fas fa-calendar-check"></i></div>
+          <h3>Seminar Hall Booking System</h3>
+          <p>A Java-based desktop application to streamline the reservation and management of seminar halls, featuring real-time availability tracking, booking confirmations, and admin controls.</p>
+          <div class="project-tags">
+            <span>Java</span><span>OOP</span><span>Desktop App</span>
+          </div>
+        </div>
+
+        <div class="project-card glass-card" data-aos>
+          <div class="project-number">02</div>
+          <div class="project-icon"><i class="fas fa-address-book"></i></div>
+          <h3>Address Book</h3>
+          <p>A C++ console application implementing a full-featured contact management system with CRUD operations, search functionality, and persistent file-based storage using OOP principles.</p>
+          <div class="project-tags">
+            <span>C++</span><span>File I/O</span><span>OOP</span>
+          </div>
+        </div>
+
+        <div class="project-card glass-card" data-aos>
+          <div class="project-number">03</div>
+          <div class="project-icon"><i class="fas fa-utensils"></i></div>
+          <h3>Web-Based Restaurant Menu Management</h3>
+          <p>A responsive web application following software development best practices for managing restaurant menus. Features dynamic menu display, category filtering, and admin management panel built with HTML, CSS &amp; JS.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>SDP</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="section cert-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Achievements</span>
+        <h2 class="section-title">My <span>Certifications</span></h2>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card glass-card" data-aos>
+          <div class="cert-badge"><i class="fas fa-certificate"></i></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Infosys</span>
+            <h4>Java Programming</h4>
+            <p>Basics and Beginner Level</p>
+          </div>
+        </div>
+        <div class="cert-card glass-card" data-aos>
+          <div class="cert-badge"><i class="fas fa-certificate"></i></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Infosys</span>
+            <h4>Advanced C++ &amp; Modern C++</h4>
+            <p>Advanced Programming Concepts</p>
+          </div>
+        </div>
+        <div class="cert-card glass-card" data-aos>
+          <div class="cert-badge"><i class="fas fa-certificate"></i></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Infosys</span>
+            <h4>JavaScript</h4>
+            <p>Essentials and Fundamentals</p>
+          </div>
+        </div>
+        <div class="cert-card glass-card" data-aos>
+          <div class="cert-badge"><i class="fas fa-certificate"></i></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Infosys</span>
+            <h4>Responsive Web Development</h4>
+            <p>HTML, CSS, and Projects</p>
+          </div>
+        </div>
+        <div class="cert-card glass-card" data-aos>
+          <div class="cert-badge"><i class="fas fa-certificate"></i></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Infosys</span>
+            <h4>Business Communication</h4>
+            <p>Professional English</p>
+          </div>
+        </div>
+        <div class="cert-card glass-card" data-aos>
+          <div class="cert-badge"><i class="fas fa-certificate"></i></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Infosys</span>
+            <h4>Build Responsive Website</h4>
+            <p>HTML5, CSS3, JS &amp; Bootstrap</p>
+          </div>
+        </div>
+        <div class="cert-card glass-card" data-aos>
+          <div class="cert-badge"><i class="fas fa-certificate"></i></div>
+          <div class="cert-body">
+            <span class="cert-issuer">Udemy</span>
+            <h4>Java Basics for Beginners</h4>
+            <p>Core Java Foundations</p>
+          </div>
+        </div>
+        <div class="cert-card glass-card" data-aos>
+          <div class="cert-badge"><i class="fas fa-certificate"></i></div>
+          <div class="cert-body">
+            <span class="cert-issuer">NPTEL</span>
+            <h4>Python for Data Science</h4>
+            <p>Data Analysis &amp; Visualization</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section services-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What I Offer</span>
+        <h2 class="section-title">My <span>Services</span></h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card glass-card" data-aos>
+          <div class="service-icon"><i class="fas fa-globe"></i></div>
+          <h3>Web Development</h3>
+          <p>Building responsive, modern websites using HTML5, CSS3, and JavaScript. Clean code, pixel-perfect design, and optimized performance.</p>
+        </div>
+        <div class="service-card glass-card" data-aos>
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>App Development</h3>
+          <p>Developing functional desktop and mobile-ready applications with Java and modern frameworks, focusing on UX and reliability.</p>
+        </div>
+        <div class="service-card glass-card" data-aos>
+          <div class="service-icon"><i class="fas fa-database"></i></div>
+          <h3>Backend Development</h3>
+          <p>Creating robust server-side logic, database management, and RESTful APIs using Java and Python for scalable applications.</p>
+        </div>
+        <div class="service-card glass-card" data-aos>
+          <div class="service-icon"><i class="fas fa-chart-bar"></i></div>
+          <h3>Data Science &amp; Analysis</h3>
+          <p>Applying Python for data exploration, visualization, and deriving actionable insights using scientific libraries and techniques.</p>
+        </div>
+        <div class="service-card glass-card" data-aos>
+          <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+          <h3>UI/UX Design</h3>
+          <p>Designing intuitive, user-centered interfaces with attention to accessibility, aesthetics, and seamless user experience.</p>
+        </div>
+        <div class="service-card glass-card" data-aos>
+          <div class="service-icon"><i class="fas fa-tools"></i></div>
+          <h3>Software Consulting</h3>
+          <p>Offering technical guidance on software architecture, development practices, code reviews, and technology stack selection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Contact <span>Me</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info glass-card" data-aos>
+          <h3>Let's Talk</h3>
+          <p>Feel free to reach out for collaborations, opportunities, or just a friendly chat about technology!</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+              <div><span>Phone</span><p>+91 7904190454</p></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div><span>Email</span><p>srilakshmivj@gmail.com</p></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div><span>Location</span><p>Chennai, Tamil Nadu, India</p></div>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form glass-card" id="contactForm" data-aos>
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <label for="name">Your Name</label>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder="Your Email" required />
+            <label for="email">Your Email</label>
+          </div>
+          <div class="form-group">
+            <input type="text" id="subject" placeholder="Subject" required />
+            <label for="subject">Subject</label>
+          </div>
+          <div class="form-group">
+            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+            <label for="message">Your Message</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+          <p class="form-success" id="formSuccess">✅ Message sent successfully!</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-name">Sri Lakshmi V J</p>
+      <p class="footer-tagline">Aspiring Software Developer | CSE Student</p>
+      <p class="footer-copy">&copy; 2025 Sri Lakshmi V J. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

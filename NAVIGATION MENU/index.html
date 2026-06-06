@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task 3 – Navigation Menu</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- STICKY NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-logo">✦ B-FINE</div>
+
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-menu" id="navMenu">
+      <a href="#home"     class="nav-link" onclick="closeMenu()">Home</a>
+      <a href="#about"    class="nav-link" onclick="closeMenu()">About</a>
+      <a href="#services" class="nav-link" onclick="closeMenu()">Services</a>
+      <a href="#gallery"  class="nav-link" onclick="closeMenu()">Gallery</a>
+      <a href="#contact"  class="nav-link" onclick="closeMenu()">Contact</a>
+      <a href="#contact"  class="nav-cta"  onclick="closeMenu()">Book Now ✦</a>
+    </nav>
+  </header>
+
+  <!-- SECTION: HOME -->
+  <section id="home" class="hero-section">
+    <div class="hero-content">
+      <p class="hero-eyebrow">✦ Welcome to B-FINE World</p>
+      <h1 class="hero-title">Beauty <br/><em>Redefined</em></h1>
+      <p class="hero-sub">Curated luxury skincare & lifestyle for the modern femme.</p>
+      <a href="#about" class="hero-btn">Explore →</a>
+    </div>
+    <div class="hero-deco">🌸</div>
+  </section>
+
+  <!-- SECTION: ABOUT -->
+  <section id="about" class="content-section">
+    <div class="section-tag">About Us</div>
+    <h2 class="section-heading">Our Story</h2>
+    <p class="section-text">
+      Born from a love for all things rosy and radiant, B-Fine is a sanctuary for 
+      those who believe beauty is an everyday ritual. We source the finest ingredients 
+      and craft products that feel as good as they look.
+    </p>
+    <div class="about-cards">
+      <div class="about-card">🌹 <strong>100% Natural</strong><p>No harsh chemicals, only nature's best.</p></div>
+      <div class="about-card">✨ <strong>Cruelty Free</strong><p>Ethical beauty from source to shelf.</p></div>
+      <div class="about-card">💌 <strong>Made with Love</strong><p>Every product crafted with intention.</p></div>
+    </div>
+  </section>
+
+  <!-- SECTION: SERVICES -->
+  <section id="services" class="content-section alt-bg">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-heading">Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="s-icon">💆</div>
+        <h3>Glow Facial</h3>
+        <p>A 60-minute treatment to restore luminosity and texture.</p>
+        <span class="price-pill">₹1,499</span>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">🌸</div>
+        <h3>Rose Ritual</h3>
+        <p>Full-body rose oil massage for deep relaxation and glow.</p>
+        <span class="price-pill">₹2,199</span>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">💅</div>
+        <h3>Pookie Mani</h3>
+        <p>Gel nail art with seasonal rose gold designs.</p>
+        <span class="price-pill">₹799</span>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">🛁</div>
+        <h3>Petal Bath</h3>
+        <p>Luxury floral bath soak with mineral-rich salts.</p>
+        <span class="price-pill">₹999</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: GALLERY -->
+  <section id="gallery" class="content-section">
+    <div class="section-tag">Gallery</div>
+    <h2 class="section-heading">Pink Moments</h2>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" alt="g1"/>
+      <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?w=400&q=80" alt="g2"/>
+      <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80" alt="g3"/>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTQrzjHoryzwYRCzr_aYvW2e4GazIJY05o5g&s" alt="g4"/>
+      <img src="https://images.unsplash.com/photo-1556228578-dd539282b964?w=400&q=80" alt="g5"/>
+      <img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=400&q=80" alt="g6"/>
+    </div>
+  </section>
+
+  <!-- SECTION: CONTACT -->
+  <section id="contact" class="content-section alt-bg">
+    <div class="section-tag">Say Hello</div>
+    <h2 class="section-heading">Contact Us</h2>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <p>📍 12, Rose Lane, Chennai, Tamil Nadu</p>
+        <p>📞 +91 98765 43210</p>
+        <p>📧 hello@B-Finebeauty.com</p>
+        <p>🕐 Mon–Sat: 9AM – 8PM</p>
+      </div>
+      <div class="contact-cta">
+        <a href="#home" class="hero-btn">Book an Appointment ✦</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>✦ B-FINE &copy; 2025 — Made with love & rose gold 🌹</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>REVIBE – Fashion Universe</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;500;600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ===== TOP ANNOUNCEMENT BAR ===== -->
+  <div class="announcement-bar">
+    <span>✦ Free Shipping on Orders Above ₹999 &nbsp;|&nbsp; ✦ New Arrivals Every Monday &nbsp;|&nbsp; ✦ Up to 70% OFF on Select Styles</span>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner">
+
+      <!-- Left Nav -->
+      <nav class="header-left-nav">
+        <a href="#">Women</a>
+        <a href="#">Men</a>
+        <a href="#">Kids</a>
+        <a href="#">Jewellery</a>
+      </nav>
+
+      <!-- Logo -->
+      <div class="logo-block">
+        <div class="pookie-symbol">🌸</div>
+        <div class="logo-text">REVIBE</div>
+        <div class="logo-tagline">Wear Your World</div>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="header-right">
+        <div class="search-bar">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search dresses, jewels, trends…" onkeyup="searchProducts()" />
+          <button class="search-btn">Search</button>
+        </div>
+        <div class="header-icons">
+          <button class="icon-btn" onclick="toggleLogin()" title="Login"><i class="fas fa-user-circle"></i></button>
+          <button class="icon-btn" title="Wishlist"><i class="fas fa-heart"></i><span class="badge">0</span></button>
+          <button class="icon-btn" onclick="toggleCart()" title="Cart"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartBadge">0</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ FIXED Category Nav with data-cat attributes -->
+    <nav class="category-nav">
+      <a href="#" onclick="filterCategory('all')"         data-cat="all"          class="cat-link active">All</a>
+      <a href="#" onclick="filterCategory('dresses')"     data-cat="dresses"      class="cat-link">👗 Dresses</a>
+      <a href="#" onclick="filterCategory('ethnic')"      data-cat="ethnic"       class="cat-link">🥻 Ethnic Wear</a>
+      <a href="#" onclick="filterCategory('western')"     data-cat="western"      class="cat-link">✨ Western</a>
+      <a href="#" onclick="filterCategory('bridal')"      data-cat="bridal"       class="cat-link">💍 Bridal</a>
+      <a href="#" onclick="filterCategory('earrings')"    data-cat="earrings"     class="cat-link">💎 Earrings</a>
+      <a href="#" onclick="filterCategory('jewellery')"   data-cat="jewellery"    class="cat-link">📿 Jewellery Sets</a>
+      <a href="#" onclick="filterCategory('kids')"        data-cat="kids"         class="cat-link">🎀 Kids Wear</a>
+      <a href="#" onclick="filterCategory('mens')"        data-cat="mens"         class="cat-link">👔 Men's</a>
+      <a href="#" onclick="filterCategory('accessories')" data-cat="accessories"  class="cat-link">👜 Accessories</a>
+    </nav>
+  </header>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="toggleLogin()"><i class="fas fa-times"></i></button>
+      <div class="modal-logo">🌸 REVIBE</div>
+      <h2>Welcome Back, Darling</h2>
+      <p class="modal-sub">Sign in to your royal wardrobe</p>
+      <div class="social-logins">
+        <button class="social-btn google"><i class="fab fa-google"></i> Continue with Google</button>
+        <button class="social-btn facebook"><i class="fab fa-facebook-f"></i> Continue with Facebook</button>
+        <button class="social-btn apple"><i class="fab fa-apple"></i> Continue with Apple</button>
+      </div>
+      <div class="divider"><span>or</span></div>
+      <input type="email" class="modal-input" placeholder="Email Address" />
+      <input type="password" class="modal-input" placeholder="Password" />
+      <button class="modal-btn">Sign In</button>
+      <p class="modal-footer">New here? <a href="#">Create Account</a></p>
+    </div>
+  </div>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛍️ Your Bag</h3>
+      <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Your bag is empty</p>
+        <span>Add some gorgeous pieces!</span>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="checkout-btn">Proceed to Checkout ✦</button>
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">✦ New Season Collection 2025 ✦</p>
+      <h1 class="hero-title">Dress the<br/><em>Queen</em> in You</h1>
+      <p class="hero-desc">Explore thousands of styles — from royal bridal lehengas to chic western dresses, handcrafted jewellery and more.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="filterCategory('all')">Shop Now ✦</button>
+        <button class="btn-outline">View Lookbook</button>
+      </div>
+      <div class="hero-stats">
+        <div><strong>50K+</strong><span>Products</span></div>
+        <div><strong>2M+</strong><span>Happy Queens</span></div>
+        <div><strong>500+</strong><span>Brands</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-badge">NEW</div>
+      <div class="floating-tags">
+        <span class="ftag" style="top:10%;left:5%">💎 Earrings</span>
+        <span class="ftag" style="top:40%;right:2%">👗 Dresses</span>
+        <span class="ftag" style="bottom:20%;left:8%">🥻 Ethnic</span>
+      </div>
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80" alt="Fashion Hero" class="hero-img" />
+    </div>
+  </section>
+
+  <!-- ===== BRANDS STRIP ===== -->
+  <section class="brands-strip">
+    <p class="brands-label">Trusted by shoppers from</p>
+    <div class="brands-logos">
+      <span>MEESHO</span><span>AMAZON</span><span>MYNTRA</span><span>NYKAA</span>
+      <span>AJIO</span><span>FLIPKART</span><span>ZARA</span><span>H&amp;M</span>
+      <span>MEESHO</span><span>AMAZON</span><span>MYNTRA</span><span>NYKAA</span>
+    </div>
+  </section>
+
+  <!-- ===== FLASH DEALS ===== -->
+  <section class="flash-section">
+    <div class="section-header">
+      <h2 class="section-title">⚡ Flash Deals</h2>
+      <div class="countdown" id="countdown">05:59:59</div>
+    </div>
+    <div class="products-grid" id="flashGrid"></div>
+  </section>
+
+  <!-- ===== MAIN PRODUCTS ===== -->
+  <section class="products-section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">✦ Royal Collection</h2>
+        <p class="section-sub">Curated for every occasion, every queen</p>
+      </div>
+      <div class="sort-bar">
+        <select id="sortSelect" onchange="sortProducts()">
+          <option value="default">Sort By</option>
+          <option value="priceLow">Price: Low to High</option>
+          <option value="priceHigh">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="discount">Best Discount</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="no-results" id="noResults" style="display:none;">
+      <i class="fas fa-search"></i>
+      <p>No products found. Try a different search!</p>
+    </div>
+    <button class="load-more" onclick="loadMore()">Load More Styles ✦</button>
+  </section>
+
+  <!-- ===== CATEGORIES SHOWCASE ===== -->
+  <section class="cat-showcase">
+    <h2 class="section-title centered">Shop by Category</h2>
+    <div class="cat-grid">
+      <div class="cat-card big" onclick="filterCategory('bridal')">
+        <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500&q=80" alt="Bridal"/>
+        <div class="cat-card-label">💍 Bridal Collection</div>
+      </div>
+      <div class="cat-card" onclick="filterCategory('earrings')">
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&q=80" alt="Earrings"/>
+        <div class="cat-card-label">💎 Earrings</div>
+      </div>
+      <div class="cat-card" onclick="filterCategory('western')">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Western"/>
+        <div class="cat-card-label">✨ Western Wear</div>
+      </div>
+      <div class="cat-card" onclick="filterCategory('ethnic')">
+        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=80" alt="Ethnic"/>
+        <div class="cat-card-label">🥻 Ethnic Wear</div>
+      </div>
+      <div class="cat-card" onclick="filterCategory('jewellery')">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&q=80" alt="Jewellery"/>
+        <div class="cat-card-label">📿 Jewellery Sets</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials">
+    <h2 class="section-title centered">What Our Queens Say 👑</h2>
+    <div class="testimonials-grid">
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Ordered a lehenga for my sister's wedding — absolutely breathtaking quality! REVIBE is now my go-to!"</p>
+        <div class="tcard-user"><img src="https://i.pravatar.cc/40?img=1" /><span>Priya S., Chennai</span></div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"The earrings I got were so elegant. The packaging was royal too! Highly recommend to every fashionista."</p>
+        <div class="tcard-user"><img src="https://i.pravatar.cc/40?img=5" /><span>Aisha R., Mumbai</span></div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★☆</div>
+        <p>"Delivery was super fast, the dress fit perfectly. The discount was unbelievable — saved ₹800!"</p>
+        <div class="tcard-user"><img src="https://i.pravatar.cc/40?img=9" /><span>Lakshmi V., Bangalore</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BRANCHES + SUPPORT ===== -->
+  <section class="branches-support">
+    <div class="branches-box">
+      <h2>🏬 Our Branches</h2>
+      <ul>
+        <li><i class="fas fa-map-marker-alt"></i> Chennai – T. Nagar, Anna Nagar, Velachery</li>
+        <li><i class="fas fa-map-marker-alt"></i> Mumbai – Bandra, Andheri, Colaba</li>
+        <li><i class="fas fa-map-marker-alt"></i> Delhi – Connaught Place, Saket, Karol Bagh</li>
+        <li><i class="fas fa-map-marker-alt"></i> Bangalore – Koramangala, Indiranagar</li>
+        <li><i class="fas fa-map-marker-alt"></i> Hyderabad – Banjara Hills, Jubilee Hills</li>
+        <li><i class="fas fa-map-marker-alt"></i> Kolkata – Park Street, New Market</li>
+        <li><i class="fas fa-map-marker-alt"></i> Pune – FC Road, Camp Area</li>
+      </ul>
+    </div>
+    <div class="support-box">
+      <h2>🤝 Customer Support</h2>
+      <div class="support-card"><i class="fas fa-phone-alt"></i><div><strong>Call Us</strong><span>1800-REVIBE (Free)</span></div></div>
+      <div class="support-card"><i class="fas fa-envelope"></i><div><strong>Email</strong><span>care@revibe.in</span></div></div>
+      <div class="support-card"><i class="fab fa-whatsapp"></i><div><strong>WhatsApp</strong><span>+91-9999-REVIBE</span></div></div>
+      <div class="support-card"><i class="fas fa-comments"></i><div><strong>Live Chat</strong><span>Available 24/7</span></div></div>
+      <div class="support-features">
+        <span>🔄 Easy Returns</span>
+        <span>🚚 Fast Delivery</span>
+        <span>🔒 Secure Pay</span>
+        <span>💯 Authentic</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <h2>🌸 Join the REVIBE Circle</h2>
+      <p>Get exclusive deals, new arrivals and royal style tips delivered to your inbox</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email address…" />
+        <button>Subscribe ✦</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">🌸 REVIBE</div>
+        <p>Fashion for every queen, every occasion, every mood. Your universe of style.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#">Women's Fashion</a><a href="#">Men's Collection</a>
+        <a href="#">Kids Wear</a><a href="#">Jewellery</a>
+        <a href="#">Accessories</a><a href="#">Bridal</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <a href="#">Track Order</a><a href="#">Returns &amp; Exchange</a>
+        <a href="#">Size Guide</a><a href="#">FAQs</a>
+        <a href="#">Contact Support</a><a href="#">Branches</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About REVIBE</a><a href="#">Careers</a>
+        <a href="#">Press</a><a href="#">Sustainability</a>
+        <a href="#">Privacy Policy</a><a href="#">Terms of Use</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 REVIBE. All Rights Reserved. Made with 🌸 for Fashion Queens Everywhere.</p>
+      <div class="payment-icons">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-paypal"></i>
+        <i class="fab fa-google-pay"></i>
+        <i class="fab fa-amazon-pay"></i>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
